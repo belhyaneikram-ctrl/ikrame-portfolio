@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ikrame Belahyane — Embedded Systems Engineering Student. Academic projects in embedded development, distributed computing and business intelligence.">
+  <title>Ikrame Belahyane | Embedded Systems Portfolio</title>
+  <style>
+    :root {
+      --ink: #14283a; --muted: #506577; --paper: #f5f4ee; --white: #fffefa;
+      --line: #d5ddd9; --accent: #087b70; --accent-dark: #066359;
+      --night: #10283a; --mint: #84e2c5;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--paper); line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #0b8c80; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin: auto; }
+    .top { border-top: 5px solid var(--ink); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; font-weight: 750; display: flex; align-items: center; gap: 12px; letter-spacing: -.035em; font-size: 1.12rem; }
+    .mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--ink); background: var(--ink); color: var(--mint); font: 700 14px ui-monospace, monospace; border-radius: 9px; }
+    .navlinks { display: flex; gap: 26px; align-items: center; }
+    .navlinks a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--muted); }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; padding: 74px 0 80px; }
+    .eyebrow, .small-label { font: 650 .75rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-dark); }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(3.2rem, 6.4vw, 6rem); letter-spacing: -.075em; line-height: .99; margin: 24px 0 18px; font-weight: 760; }
+    .role { font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 610; letter-spacing: -.035em; margin-bottom: 18px; }
+    .intro { color: var(--muted); max-width: 610px; font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 8px; padding: 11px 19px; font-weight: 650; text-decoration: none; border: 1px solid var(--ink); font-size: .94rem; }
+    .primary { color: white; background: var(--ink); }
+    .primary:hover { background: #24465b; }
+    .secondary { background: transparent; }
+    .secondary:hover { background: #e6ece6; }
+    .board { background: var(--night); border: 1px solid #27475a; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 38px #14283a15; }
+    .board-top, .board-bottom { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; color: #a8c9cd; font: 600 .67rem/1.3 ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+    .board-top { border-bottom: 1px solid #335163; }
+    .board-bottom { border-top: 1px solid #335163; }
+    .signal { display: inline-flex; gap: 7px; align-items: center; }
+    .signal::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+    .board svg { width: 100%; display: block; height: auto; }
+    section { scroll-margin-top: 20px; }
+    .section { border-top: 1px solid var(--line); padding: 50px 0 58px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+    .small-label { color: var(--accent-dark); margin-bottom: 8px; }
+    h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.13; letter-spacing: -.055em; margin-bottom: 9px; }
+    .sub { color: var(--muted); margin-bottom: 0; max-width: 620px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .filters button { border: 1px solid var(--line); background: var(--white); color: var(--muted); font: 600 .85rem/1.3 inherit; font-family: inherit; font-size: .85rem; font-weight: 600; border-radius: 30px; padding: 8px 15px; cursor: pointer; }
+    .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; min-width: 0; }
+    .card[hidden] { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: 15px 18px; background: #e3eee8; border-bottom: 1px solid var(--line); }
+    .card[data-category="distributed"] .card-top { background: #e1e9f0; }
+    .card[data-category="bi"] .card-top { background: #f2e8d7; }
+    .number { font: 650 .75rem ui-monospace, Consolas, monospace; letter-spacing: .09em; color: #385468; }
+    .tag { color: var(--ink); font-size: .74rem; font-weight: 700; border: 1px solid #aabeb5; border-radius: 20px; padding: 3px 9px; }
+    .card-body { display: flex; flex-direction: column; flex: 1; padding: 21px; }
+    h3 { font-size: 1.25rem; line-height: 1.28; letter-spacing: -.035em; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .94rem; margin-bottom: 16px; }
+    .stack { color: var(--accent-dark); font: 600 .76rem/1.5 ui-monospace, Consolas, monospace; margin-bottom: 17px; }
+    .project-link { margin-top: auto; align-self: flex-start; font-weight: 700; font-size: .9rem; color: var(--accent-dark); }
+    .note { color: var(--muted); font-size: .88rem; margin: 20px 0 0; }
+    .focus-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
+    .focus-item { padding: 20px; }
+    .focus-item + .focus-item { border-left: 1px solid var(--line); }
+    .focus-item strong { display: block; margin-bottom: 5px; letter-spacing: -.02em; }
+    .focus-item span { display: block; color: var(--muted); font-size: .88rem; }
+    .contact { background: var(--night); color: #f5f8f4; border-radius: 16px; padding: 32px; display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+    .contact .small-label { color: var(--mint); }
+    .contact p { color: #b8cdd0; margin: 0; }
+    .contact .actions { margin: 0; }
+    .contact .btn { border-color: #6c8791; color: white; }
+    .contact .btn:hover { background: #25485b; }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
+    .contact-details a { color: #a3e8d2; font-size: .93rem; overflow-wrap: anywhere; }
+    footer { padding: 23px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr 1fr; gap: 24px; padding: 46px 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .focus-grid { grid-template-columns: repeat(2, 1fr); }
+      .focus-item:nth-child(3) { border-left: 0; }
+      .focus-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .nav { min-height: 64px; flex-wrap: wrap; gap: 9px; padding: 10px 0; }
+      .navlinks { gap: 15px; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 39px 0 42px; }
+      h1 { font-size: clamp(3rem, 13vw, 4.5rem); }
+      .grid { grid-template-columns: 1fr; }
+      .section { padding: 35px 0 40px; }
+      .contact { padding: 22px; }
+      .focus-item { padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">IB</span> Ikrame Belahyane</a>
+      <div class="navlinks"><a href="#projects">Projects</a><a href="#focus">Technical focus</a><a href="#contact">Contact</a></div>
+    </nav>
+  </header>
+  <main id="home" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Engineering portfolio</div>
+        <h1 id="hero-title">Ikrame<br>Belahyane</h1>
+        <p class="role">Embedded Systems Engineering Student</p>
+        <p class="intro">Master 1 student exploring embedded software, electronic prototyping and connected systems. This portfolio presents learning projects across Arduino, ESP32, distributed computing and data analytics.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="btn secondary" href="https://github.com/belhyaneikram-ctrl">GitHub profile <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="board" aria-label="Illustration of an embedded electronics board">
+        <div class="board-top"><span>EMBEDDED LAB</span><span class="signal">SYSTEM VIEW</span></div>
+        <svg viewBox="0 0 460 330" role="img" aria-label="Stylized circuit board with microcontroller and signal traces">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#355264" stroke-width=".7"/></pattern>
+            <pattern id="pins" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="2" width="5" height="8" rx="1" fill="#8cc7b9"/></pattern>
+          </defs>
+          <rect width="460" height="330" fill="url(#grid)"/>
+          <rect x="48" y="32" width="364" height="266" rx="20" fill="#17394a" stroke="#54817f" stroke-width="1.5"/>
+          <g fill="none" stroke="#68b6a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M195 116V87H123V61M207 116V78H151V61M219 116V65M231 116V81H292V57M243 116V91H328V64"/>
+            <path d="M180 140H141L116 115H77M180 152H128L106 133H72M180 165H106L85 184H70M180 178H139L112 205H78"/>
+            <path d="M279 140H319L345 115H386M279 152H334L356 133H392M279 165H352L377 184H392M279 178H320L348 205H386"/>
+            <path d="M195 203V231H124V270M207 203V245H151V273M219 203V278M231 203V237H295V272M243 203V223H332V269"/>
+          </g>
+          <g fill="#17394a" stroke="#91e2c6" stroke-width="2">
+            <circle cx="123" cy="61" r="4"/><circle cx="151" cy="61" r="4"/><circle cx="219" cy="65" r="4"/>
+            <circle cx="292" cy="57" r="4"/><circle cx="328" cy="64" r="4"/><circle cx="77" cy="115" r="4"/>
+            <circle cx="72" cy="133" r="4"/><circle cx="70" cy="184" r="4"/><circle cx="78" cy="205" r="4"/>
+            <circle cx="386" cy="115" r="4"/><circle cx="392" cy="133" r="4"/><circle cx="392" cy="184" r="4"/><circle cx="386" cy="205" r="4"/>
+            <circle cx="124" cy="270" r="4"/><circle cx="151" cy="273" r="4"/><circle cx="219" cy="278" r="4"/><circle cx="295" cy="272" r="4"/><circle cx="332" cy="269" r="4"/>
+          </g>
+          <rect x="190" y="104" width="78" height="12" fill="url(#pins)"/>
+          <rect x="190" y="203" width="78" height="12" fill="url(#pins)"/>
+          <g fill="#8cc7b9">
+            <rect x="168" y="127" width="12" height="5" rx="1"/><rect x="168" y="139" width="12" height="5" rx="1"/>
+            <rect x="168" y="151" width="12" height="5" rx="1"/><rect x="168" y="163" width="12" height="5" rx="1"/>
+            <rect x="168" y="175" width="12" height="5" rx="1"/><rect x="168" y="187" width="12" height="5" rx="1"/>
+            <rect x="279" y="127" width="12" height="5" rx="1"/><rect x="279" y="139" width="12" height="5" rx="1"/>
+            <rect x="279" y="151" width="12" height="5" rx="1"/><rect x="279" y="163" width="12" height="5" rx="1"/>
+            <rect x="279" y="175" width="12" height="5" rx="1"/><rect x="279" y="187" width="12" height="5" rx="1"/>
+          </g>
+          <rect x="180" y="116" width="99" height="87" rx="7" fill="#0e2434" stroke="#8cdbc1" stroke-width="2"/>
+          <rect x="192" y="128" width="75" height="63" rx="4" fill="#16374a" stroke="#3e736f"/>
+          <text x="229.5" y="156" text-anchor="middle" fill="#a2ead0" font-size="16" font-family="Consolas, monospace" font-weight="700">MCU</text>
+          <text x="229.5" y="174" text-anchor="middle" fill="#82aaa9" font-size="8" font-family="Consolas, monospace">CORE</text>
+          <g fill="#10283a" stroke="#769d99"><circle cx="62" cy="46" r="5"/><circle cx="398" cy="46" r="5"/><circle cx="62" cy="284" r="5"/><circle cx="398" cy="284" r="5"/></g>
+        </svg>
+        <div class="board-bottom"><span>HARDWARE / SOFTWARE</span><span>FIG. 01</span></div>
+      </div>
+    </section>
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-head"><div><div class="small-label">01 / Project work</div><h2 id="projects-title">Selected projects</h2><p class="sub">Explore the source code and documentation for each learning prototype.</p></div></div>
+      <div class="filters" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
+        <button type="button" data-filter="distributed" aria-pressed="false">Distributed systems</button>
+        <button type="button" data-filter="bi" aria-pressed="false">Business intelligence</button>
+      </div>
+      <div class="grid">
+        <article class="card" data-category="embedded"><div class="card-top"><span class="number">PROJECT 01</span><span class="tag">Embedded</span></div><div class="card-body"><h3>LCD Platform Game</h3><p>A joystick-controlled game with custom LCD characters, obstacle movement and scoring.</p><div class="stack">Arduino · C++ · I²C LCD</div><a class="project-link" href="https://github.com/belhyaneikram-ctrl/embedded-systems-lab/tree/main/arduino-lcd-runner">View project ↗</a></div></article>
+        <article class="card" data-category="embedded"><div class="card-top"><span class="number">PROJECT 02</span><span class="tag">Embedded</span></div><div class="card-body"><h3>ESP32 Environmental Monitor</h3><p>Temperature and humidity sampling with a DHT11 sensor and serial CSV output.</p><div class="stack">ESP32 · C++ · DHT11</div><a class="project-link" href="https://github.com/belhyaneikram-ctrl/embedded-systems-lab/tree/main/esp32-dht11-monitor">View project ↗</a></div></article>
+        <article class="card" data-category="distributed"><div class="card-top"><span class="number">PROJECT 03</span><span class="tag">Distributed systems</span></div><div class="card-body"><h3>Distributed Sensor Data Aggregation</h3><p>Two worker processes aggregate sensor batches concurrently. A client computes the global average.</p><div class="stack">Python · HTTP · Concurrency</div><a class="project-link" href="https://github.com/belhyaneikram-ctrl/embedded-systems-lab/blob/main/distributed-systems/sensor_cluster.py">View project ↗</a></div></article>
+        <article class="card" data-category="bi"><div class="card-top"><span class="number">PROJECT 04</span><span class="tag">Business intelligence</span></div><div class="card-body"><h3>Sales Analytics ETL Pipeline</h3><p>A sample sales dataset is transformed in SQLite into monthly revenue and gross-margin reports.</p><div class="stack">Python · SQL · SQLite · CSV</div><a class="project-link" href="https://github.com/belhyaneikram-ctrl/embedded-systems-lab/blob/main/business-intelligence/sales_bi.py">View project ↗</a></div></article>
+        <article class="card" data-category="embedded"><div class="card-top"><span class="number">PROJECT 05</span><span class="tag">Embedded</span></div><div class="card-body"><h3>Arduino Electronics Teaching Bench</h3><p>An educational sketch combining sensor display, LED brightness control and a temperature alarm.</p><div class="stack">Arduino · DHT11 · LCD · PWM</div><a class="project-link" href="https://github.com/belhyaneikram-ctrl/embedded-systems-lab/tree/main/arduino-educational-bench">View project ↗</a></div></article>
+      </div>
+      <p class="note">These are starter examples. Hardware sketches still require compilation and testing on the target boards.</p>
+    </section>
+    <section id="focus" class="section" aria-labelledby="focus-title">
+      <div class="section-head"><div><div class="small-label">02 / Technical focus</div><h2 id="focus-title">Areas of study</h2></div></div>
+      <div class="focus-grid">
+        <div class="focus-item"><strong>Embedded development</strong><span>Arduino, ESP32, C/C++</span></div>
+        <div class="focus-item"><strong>Electronics</strong><span>Sensors, LCD, I²C, PWM</span></div>
+        <div class="focus-item"><strong>Distributed computing</strong><span>Python, HTTP, concurrent workers</span></div>
+        <div class="focus-item"><strong>Data analytics</strong><span>SQL, SQLite, CSV, ETL</span></div>
+      </div>
+    </section>
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="contact">
+        <div><div class="small-label">03 / Contact</div><h2 id="contact-title">Connect with me</h2><p>For academic collaborations and professional opportunities.</p>
+          <div class="contact-details"><a href="mailto:belhyaneikram@gmail.com">belhyaneikram@gmail.com</a></div>
+        </div>
+        <div class="actions"><a class="btn" href="mailto:belhyaneikram@gmail.com">Email</a><a class="btn" href="https://www.linkedin.com/in/ikrame-belahyane-345b6a305">LinkedIn ↗</a><a class="btn" href="https://github.com/belhyaneikram-ctrl">GitHub ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Ikrame Belahyane · Embedded Systems Portfolio</div></footer>
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('.card[data-category]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    }));
+  </script>
+</body>
+</html>
